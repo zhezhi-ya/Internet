@@ -129,20 +129,6 @@ export interface DataMeterSlideData {
   footnote: string;
 }
 
-export interface QuizOption {
-  id: string;
-  label: string;
-  isCorrect: boolean;
-  feedback: string;
-}
-
-export interface QuizSlideData {
-  kind: 'quiz';
-  title: string;
-  scenario: string;
-  options: QuizOption[];
-}
-
 export interface SummaryPoint {
   title: string;
   detail: string;
@@ -161,7 +147,6 @@ export type SlideData =
   | PhoneSpotlightSlideData
   | PipelineSlideData
   | DataMeterSlideData
-  | QuizSlideData
   | SummarySlideData;
 
 export interface LessonDeck {

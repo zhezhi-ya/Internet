@@ -53,8 +53,8 @@ async function build() {
   fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvg, 'utf8');
 
   const manifest = {
-    name: '互联网通识图鉴',
-    short_name: '互联网图鉴',
+    name: '互联网指南',
+    short_name: '互联网指南',
     description: '面向全家人的现代互联网图文互动 PPT',
     start_url: './',
     display: 'standalone',
@@ -79,7 +79,7 @@ async function build() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>互联网通识图鉴 — 给全家人的现代互联网入门指南</title>
+  <title>互联网指南</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./assets/styles.css" />

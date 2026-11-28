@@ -170,35 +170,6 @@ export const day01Lesson: LessonDeck = {
       footnote: '实用习惯：微信聊天、地图导航放心用流量；追剧或下载大软件尽量留到连上 Wi-Fi 时再点。',
     },
     {
-      kind: 'quiz',
-      title: '动手确认一下：这种情况扣流量吗？',
-      scenario:
-        '周六晚上回到家，手机顶栏同时亮着【扇形 Wi-Fi 图标】和【5G】标志，移动数据开关一直没关。这时你点开视频软件缓存一部 2GB 的高清电影，请问会不会消耗手机卡流量？',
-      options: [
-        {
-          id: 'opt-a',
-          label: '会扣一半，因为移动数据开关还亮着',
-          isCorrect: false,
-          feedback:
-            '不会扣流量的。开关亮着只代表“允许出门后自动切换”，只要连着正常的家庭 Wi-Fi，所有下载都会优先走家里宽带。',
-        },
-        {
-          id: 'opt-b',
-          label: '不会扣手机流量，全程走家里宽带',
-          isCorrect: true,
-          feedback:
-            '判断正确。手机系统默认 Wi-Fi 优先级高于移动网络，看见顶栏有扇形 Wi-Fi 图标就可以安心下载或看剧。',
-        },
-        {
-          id: 'opt-c',
-          label: '必须先打开飞行模式再连 Wi-Fi 才安全',
-          isCorrect: false,
-          feedback:
-            '没必要开飞行模式，开启飞行模式反而会让别人打不进你的普通电话和短信验证码。保持正常开机连 Wi-Fi 即可。',
-        },
-      ],
-    },
-    {
       kind: 'summary',
       title: '第 01 期核心备忘',
       lead: '记住这三条，家里宽带和手机流量就不会再算糊涂。',

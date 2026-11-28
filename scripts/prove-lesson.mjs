@@ -102,17 +102,6 @@ async function assertNoOverflow(page, label, checkStageVertical = false) {
 
 async function exerciseSlideInteractions(page, label) {
   const stage = page.locator('[data-slide-stage="true"]');
-  const optionButtons = stage.locator('button').filter({ hasText: /^[A-C]/ });
-  const optionCount = await optionButtons.count();
-  if (optionCount >= 2) {
-    await optionButtons.nth(0).click();
-    await page.locator('[role="status"]').waitFor({ state: 'visible', timeout: 3000 });
-    await optionButtons.nth(1).click();
-    await page.locator('[role="status"]').waitFor({ state: 'visible', timeout: 3000 });
-    await assertNoOverflow(page, `${label} (after quiz feedback)`, true);
-    return;
-  }
-
   const scenarioButtons = stage.locator('div.flex.flex-wrap > button');
   const scenarioCount = await scenarioButtons.count();
   if (scenarioCount >= 2) {
@@ -159,7 +148,14 @@ async function main() {
     mPage.on('pageerror', (err) => errors.push(`mobile pageerror: ${err.message}`));
 
     await mPage.goto(url, { waitUntil: 'networkidle' });
-    await mPage.getByRole('button', { name: /开始阅读/ }).first().waitFor({ state: 'visible' });
+    await mPage.getByRole('heading', { name: '互联网指南', exact: true }).waitFor({ state: 'visible' });
+    await mPage.locator('[data-lesson-card]').first().waitFor({ state: 'visible' });
+    const homeBodyText = await mPage.locator('body').innerText();
+    for (const removedText of ['待更新', '给全家人的', '开始阅读']) {
+      if (homeBodyText.includes(removedText)) {
+        throw new Error(`Minimalist Home must not render "${removedText}".`);
+      }
+    }
     await assertNoOverflow(mPage, 'Home mobile');
     const homeShot = path.join(reviewDir, '00-home-mobile.png');
     await mPage.screenshot({ path: homeShot, fullPage: true });
@@ -209,6 +205,13 @@ async function main() {
       if (msg.type() === 'error') errors.push(`desktop console.error: ${msg.text()}`);
     });
     dPage.on('pageerror', (err) => errors.push(`desktop pageerror: ${err.message}`));
+
+    await dPage.goto(url, { waitUntil: 'networkidle' });
+    await dPage.getByRole('heading', { name: '互联网指南', exact: true }).waitFor({ state: 'visible' });
+    await assertNoOverflow(dPage, 'Home desktop');
+    const homeDeskShot = path.join(reviewDir, '00-home-desktop.png');
+    await dPage.screenshot({ path: homeDeskShot });
+    screenshots.push(homeDeskShot);
 
     await dPage.goto(`${url}/#${slug}`, { waitUntil: 'networkidle' });
     await assertNoOverflow(dPage, `${slug} slide 1 desktop`, true);

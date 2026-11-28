@@ -6,7 +6,6 @@ import { ComparisonSlide } from './slides/ComparisonSlide';
 import { PhoneSpotlightSlide } from './slides/PhoneSpotlightSlide';
 import { PipelineSlide } from './slides/PipelineSlide';
 import { DataMeterSlide } from './slides/DataMeterSlide';
-import { QuizSlide } from './slides/QuizSlide';
 import { SummarySlide } from './slides/SummarySlide';
 
 interface Props {
@@ -18,7 +17,6 @@ interface Props {
 
 export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExit }) => {
   const [index, setIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const total = lesson.slides.length;
@@ -52,7 +50,7 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
   const renderSlide = (slide: SlideData) => {
     switch (slide.kind) {
       case 'cover':
-        return <CoverSlide slide={slide} onNext={goNext} />;
+        return <CoverSlide slide={slide} />;
       case 'comparison':
         return <ComparisonSlide slide={slide} />;
       case 'phone-spotlight':
@@ -61,8 +59,6 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
         return <PipelineSlide slide={slide} />;
       case 'data-meter':
         return <DataMeterSlide slide={slide} />;
-      case 'quiz':
-        return <QuizSlide slide={slide} />;
       case 'summary':
         return (
           <SummarySlide
@@ -79,22 +75,7 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
   };
 
   return (
-    <div
-      className="fixed inset-0 flex flex-col bg-slate-50 text-slate-900"
-      onTouchStart={(e) => {
-        touchStartX.current = e.touches[0]?.clientX ?? null;
-      }}
-      onTouchEnd={(e) => {
-        if (touchStartX.current === null) return;
-        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-        const delta = endX - touchStartX.current;
-        touchStartX.current = null;
-        if (Math.abs(delta) > 48) {
-          if (delta < 0) goNext();
-          else goPrev();
-        }
-      }}
-    >
+    <div className="fixed inset-0 flex flex-col bg-slate-50 text-slate-900">
       {/* Top progress header */}
       <header className="shrink-0 bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
@@ -109,13 +90,10 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
 
           <div className="flex-1 max-w-xs sm:max-w-md flex items-center gap-1.5" aria-label="页码进度">
             {lesson.slides.map((s, idx) => (
-              <button
+              <div
                 key={`${lesson.slug}-${idx}-${s.kind}`}
-                type="button"
-                aria-label={`跳到第 ${idx + 1} 页`}
-                onClick={() => setIndex(idx)}
-                className={`h-1.5 flex-1 rounded-full transition-colors ${
-                  idx <= index ? 'bg-slate-900' : 'bg-slate-200 hover:bg-slate-300'
+                className={`h-1.5 flex-1 rounded-full ${
+                  idx <= index ? 'bg-slate-900' : 'bg-slate-200'
                 }`}
               />
             ))}
@@ -138,7 +116,7 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
         </article>
       </main>
 
-      {/* Bottom fixed navigation bar */}
+      {/* Bottom fixed click-only navigation bar */}
       <footer className="shrink-0 bg-white border-t border-slate-200 px-3 sm:px-6 py-2.5">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
           <button
@@ -150,10 +128,6 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
             <ChevronLeft className="w-4 h-4" />
             <span>上一页</span>
           </button>
-
-          <span className="hidden sm:inline text-xs text-slate-500">
-            第 {String(lesson.day).padStart(2, '0')} 期 · 支持左右滑动或键盘方向键翻页
-          </span>
 
           {index < total - 1 ? (
             <button

@@ -1,15 +1,13 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { CoverSlideData } from '../../types';
 import { IconToken } from './IconToken';
 import { SlideImage } from './SlideImage';
 
 interface Props {
   slide: CoverSlideData;
-  onNext: () => void;
 }
 
-export const CoverSlide: React.FC<Props> = ({ slide, onNext }) => {
+export const CoverSlide: React.FC<Props> = ({ slide }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center">
       <div className="md:col-span-6 bg-slate-100 rounded-2xl p-4 sm:p-6">
@@ -67,17 +65,6 @@ export const CoverSlide: React.FC<Props> = ({ slide, onNext }) => {
               <span className="leading-snug">{q}</span>
             </div>
           ))}
-        </div>
-
-        <div>
-          <button
-            type="button"
-            onClick={onNext}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 text-white text-base font-medium hover:bg-slate-800 transition-colors"
-          >
-            <span>开始阅读</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </div>

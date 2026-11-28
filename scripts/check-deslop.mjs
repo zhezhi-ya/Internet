@@ -54,6 +54,11 @@ function main() {
     throw new Error(`AGENTS.md has ${agentsLines} lines (must be <= 100 lines per tidy rule).`);
   }
 
+  const deletedQuizSlide = path.join(rootDir, 'src', 'components', 'slides', 'QuizSlide.tsx');
+  if (fs.existsSync(deletedQuizSlide)) {
+    throw new Error('src/components/slides/QuizSlide.tsx must remain deleted.');
+  }
+
   const allowedFontSizes = new Set(['text-xs', 'text-base', 'text-xl', 'text-2xl']);
   const emojiRegex = /[\u2600-\u27BF\u{1F300}-\u{1FAFF}❌✅⚠⚡★☆➔✕✓➤]/u;
   const slopTokens = [
@@ -67,6 +72,13 @@ function main() {
     '爸妈专享',
     '顺口溜',
     '老花镜',
+    '场景自测',
+    '实战复盘',
+    '待更新',
+    '点击进入幻灯片',
+    'onTouchStart',
+    'onTouchEnd',
+    'onTouchMove',
   ];
 
   const files = walkFiles(path.join(rootDir, 'src'), (name) => /\.(tsx?|css)$/.test(name));
