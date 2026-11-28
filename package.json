@@ -1,0 +1,32 @@
+{
+  "name": "internet-guide-ppt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "互联网通识图鉴——面向全家人的每日图文互动 PPT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "deslop": "node scripts/check-deslop.mjs",
+    "check:size": "node scripts/check-file-size.mjs",
+    "prove": "node scripts/prove-lesson.mjs",
+    "status": "node scripts/status.mjs",
+    "publish:approved": "node scripts/publish.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.24.2",
+    "playwright-core": "^1.50.0",
+    "postcss": "^8.4.49",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

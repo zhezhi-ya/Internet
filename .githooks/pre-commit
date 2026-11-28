@@ -1,0 +1,3 @@
+#!/bin/sh
+node scripts/check-file-size.mjs --staged || exit 1
+node scripts/check-deslop.mjs || exit 1
