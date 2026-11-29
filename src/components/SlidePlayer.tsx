@@ -4,6 +4,7 @@ import { LessonDeck, SlideData } from '../types';
 import { CoverSlide } from './slides/CoverSlide';
 import { ComparisonSlide } from './slides/ComparisonSlide';
 import { PhoneSpotlightSlide } from './slides/PhoneSpotlightSlide';
+import { InteractiveTabsSlide } from './slides/InteractiveTabsSlide';
 import { PipelineSlide } from './slides/PipelineSlide';
 import { DataMeterSlide } from './slides/DataMeterSlide';
 import { SummarySlide } from './slides/SummarySlide';
@@ -55,6 +56,8 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
         return <ComparisonSlide slide={slide} />;
       case 'phone-spotlight':
         return <PhoneSpotlightSlide slide={slide} />;
+      case 'interactive-tabs':
+        return <InteractiveTabsSlide slide={slide} />;
       case 'pipeline':
         return <PipelineSlide slide={slide} />;
       case 'data-meter':
@@ -109,9 +112,15 @@ export const SlidePlayer: React.FC<Props> = ({ lesson, isRead, onMarkRead, onExi
       <main
         ref={stageRef}
         data-slide-stage="true"
-        className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 py-2.5 sm:py-6 flex items-start md:items-center justify-center"
+        className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 py-2.5 sm:py-6 flex items-center justify-center"
       >
-        <article className="w-full max-w-5xl bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-6">
+        <article
+          className={
+            current.kind === 'cover'
+              ? 'w-full max-w-5xl bg-white rounded-2xl border border-slate-200 p-6 sm:p-10'
+              : 'w-full max-w-5xl bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-6'
+          }
+        >
           {renderSlide(current)}
         </article>
       </main>

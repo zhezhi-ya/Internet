@@ -59,6 +59,14 @@ function main() {
     throw new Error('src/components/slides/QuizSlide.tsx must remain deleted.');
   }
 
+  const coverSrc = fs.readFileSync(
+    path.join(rootDir, 'src', 'components', 'slides', 'CoverSlide.tsx'),
+    'utf8'
+  );
+  if (/\bbg-(?:slate-900|slate-950|black)\b/.test(coverSrc)) {
+    throw new Error('CoverSlide.tsx must use a light/white card, never a dark background.');
+  }
+
   const allowedFontSizes = new Set(['text-xs', 'text-base', 'text-xl', 'text-2xl']);
   const emojiRegex = /[\u2600-\u27BF\u{1F300}-\u{1FAFF}❌✅⚠⚡★☆➔✕✓➤]/u;
   const slopTokens = [
@@ -76,6 +84,12 @@ function main() {
     '实战复盘',
     '待更新',
     '点击进入幻灯片',
+    '点一点对比',
+    '点击按钮切换',
+    '点击右侧场景切换',
+    '生活类比',
+    '图文互动卡',
+    '动手试一试',
     'onTouchStart',
     'onTouchEnd',
     'onTouchMove',

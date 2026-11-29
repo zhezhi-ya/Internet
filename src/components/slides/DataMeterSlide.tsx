@@ -24,7 +24,9 @@ export const DataMeterSlide: React.FC<Props> = ({ slide }) => {
       <div className="bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-200 flex flex-col gap-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5">
           <span className="text-base font-semibold text-slate-900">{slide.unitTitle}</span>
-          <span className="text-xs text-slate-500 shrink-0">横条越长越省流量</span>
+          {slide.unitHint && (
+            <span className="text-xs text-slate-500 shrink-0">{slide.unitHint}</span>
+          )}
         </div>
 
         <div className="space-y-2">

@@ -42,18 +42,11 @@ export interface SlideMedia {
 export interface CoverSlideData {
   kind: 'cover';
   badge: string;
+  stageLabel: string;
   title: string;
   subtitle: string;
-  questions: string[];
+  sections: string[];
   media?: SlideMedia;
-  visualPair: {
-    leftLabel: string;
-    leftSub: string;
-    leftIcon: SlideIconKey;
-    rightLabel: string;
-    rightSub: string;
-    rightIcon: SlideIconKey;
-  };
 }
 
 export interface ComparisonSide {
@@ -61,8 +54,8 @@ export interface ComparisonSide {
   tag: string;
   icon: SlideIconKey;
   tone: 'emerald' | 'amber' | 'sky' | 'neutral';
-  metaphorTitle: string;
-  metaphorDetail: string;
+  coreLabel: string;
+  coreValue: string;
   points: string[];
   media?: SlideMedia;
 }
@@ -125,8 +118,30 @@ export interface DataMeterSlideData {
   title: string;
   lead: string;
   unitTitle: string;
+  unitHint?: string;
   items: MeterItem[];
   footnote: string;
+}
+
+export interface InteractiveTabItem {
+  id: string;
+  buttonLabel: string;
+  headerTitle: string;
+  badgeText: string;
+  icon: SlideIconKey;
+  tone: 'emerald' | 'sky' | 'amber';
+  rows: {
+    label: string;
+    value: string;
+  }[];
+}
+
+export interface InteractiveTabsSlideData {
+  kind: 'interactive-tabs';
+  title: string;
+  lead: string;
+  tabs: InteractiveTabItem[];
+  takeaway: string;
 }
 
 export interface SummaryPoint {
@@ -145,6 +160,7 @@ export type SlideData =
   | CoverSlideData
   | ComparisonSlideData
   | PhoneSpotlightSlideData
+  | InteractiveTabsSlideData
   | PipelineSlideData
   | DataMeterSlideData
   | SummarySlideData;
