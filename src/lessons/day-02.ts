@@ -4,15 +4,15 @@ export const day02Lesson: LessonDeck = {
   day: 2,
   slug: 'day-02',
   stage: 'basics',
-  title: '网页、App 和小程序有什么区别？',
-  subtitle: '为什么很多服务点开就能用，不用专门下载软件',
+  title: '网页、APP和小程序区别',
+  subtitle: '分清三种常见服务入口与安装方式',
   readingMinutes: 2,
   slides: [
     {
       kind: 'cover',
       badge: '第 02 期',
       stageLabel: '网络与终端基础',
-      title: '网页、App 和小程序有什么区别？',
+      title: '网页、APP和小程序区别',
       subtitle: '分清三种常见服务入口，按使用频率减轻手机负担。',
       sections: [
         '三种入口在安装与打开方式上的区别',

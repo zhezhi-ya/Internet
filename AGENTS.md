@@ -13,7 +13,7 @@
 ## 每日 AI 自动出稿 SOP
 1. 运行 `node scripts/status.mjs` 检查进度与工作区状态；若存在未提交/未发布的草稿，停止出新稿并提醒人工审核。
 2. 读取 `src/content/syllabus.ts` 确定下一期未发布主题，新建 `src/lessons/day-XX.ts`（每期 5~6 页纯图文，单文件 `<= 20 KB`）并注册到 `src/lessons/index.ts`；若新增截图位图，先放入 `assets/images/` 并执行 `npm.cmd run optimize:images` 转为 `.webp`。
-3. 严格遵守 `DESIGN.md`：第 1 页为白底低密度封面（仅保留标题与本期小节，不用黑底）、正文直白讲事实不强行打比方、标题不写「点一点对比」等交互提示词、四档字号、零 Emoji、手机 `390x844` 单页不溢出。
+3. 严格遵守 `DESIGN.md`：标题必须简洁平实不做作（直接沿用 `syllabus.ts` 的干净短标题，不加营销号感叹或设问尾巴）、第 1 页为白底低密度封面（仅保留标题与本期小节，不用黑底）、正文直白讲事实不强行打比方、标题不写「点一点对比」等交互提示词、四档字号、零 Emoji、手机 `390x844` 单页不溢出。
 4. 运行 `npm.cmd run prove`（Windows）或 `npm run prove`（Linux），确认构建、静态扫描、TypeScript 与 Playwright 真机截图全部通过。
 5. 将 `reviews/day-XX/` 下生成的手机竖屏截图呈现给用户审核；**严禁在用户明确回复确认前执行 `git push` 或 `publish:approved`**。
 6. 提交被钩子拒了，照报错拆文件再提交；写新函数、新规则前，先搜项目里有没有现成的。

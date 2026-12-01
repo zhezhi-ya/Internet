@@ -4,15 +4,15 @@ export const day03Lesson: LessonDeck = {
   day: 3,
   slug: 'day-03',
   stage: 'basics',
-  title: '运行内存（RAM）和存储空间（ROM）别再混淆',
-  subtitle: '手机提示“空间不足”时，真正该清理的是什么',
+  title: '运行内存（RAM）和存储空间（ROM）',
+  subtitle: '看懂配置单上的两个容量数字各自管什么',
   readingMinutes: 2,
   slides: [
     {
       kind: 'cover',
       badge: '第 03 期',
       stageLabel: '网络与终端基础',
-      title: '运行内存（RAM）和存储空间（ROM）别再混淆',
+      title: '运行内存（RAM）和存储空间（ROM）',
       subtitle: '看懂配置单上的 12GB + 256GB，分清手机卡顿与空间已满的真正原因。',
       sections: [
         '12GB + 256GB 各自管什么',

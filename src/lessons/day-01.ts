@@ -4,15 +4,15 @@ export const day01Lesson: LessonDeck = {
   day: 1,
   slug: 'day-01',
   stage: 'basics',
-  title: 'Wi-Fi、宽带与移动流量：手机上网到底怎么算？',
-  subtitle: '在家放心刷视频，出门不乱花流量',
+  title: 'Wi-Fi、宽带与移动网络',
+  subtitle: '分清家里无线网和手机卡流量的计费边界',
   readingMinutes: 2,
   slides: [
     {
       kind: 'cover',
       badge: '第 01 期',
       stageLabel: '网络与终端基础',
-      title: 'Wi-Fi、宽带与移动流量：手机上网到底怎么算？',
+      title: 'Wi-Fi、宽带与移动网络',
       subtitle: '分清家里无线网和手机卡流量的计费边界。',
       sections: [
         '家庭 Wi-Fi 与移动流量的计费区别',
