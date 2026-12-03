@@ -6,16 +6,15 @@
 ## 目录结构
 - `src/content/syllabus.ts`：30 期递进课纲的唯一真源（每期均为独立知识点，不设阶段实战复盘）
 - `src/components/slides/`：6 套通用纯图文幻灯片模板（不设自测题）
-- `src/lessons/day-XX.ts`：单期课程数据文件（必须在 `src/lessons/index.ts` 注册）
-- `scripts/`：构建（`build.mjs`）、去味校验（`check-deslop.mjs`）、大小钩子（`check-file-size.mjs`）、真机截图验收（`prove-lesson.mjs`）
+- `src/lessons/day-XX.ts`：已正式上线课程（在 `src/lessons/index.ts` 注册）；`drafts/lessons/day-XX.ts`：本地预制待发草稿（不入 Git，每次仅推送 1 期）
+- `scripts/`：构建（`build.mjs`）、去味校验（`check-deslop.mjs`）、全量预览验收（`prove-all.mjs`）、单期验收（`prove-lesson.mjs`）、单期发布（`publish.mjs`）
 - `DESIGN.md`：视觉、极简主页与文案红线；`docs/decisions-internet-guide.md`：架构决策记录
 
-## 每日 AI 自动出稿 SOP
-1. 运行 `node scripts/status.mjs` 检查进度与工作区状态；若存在未提交/未发布的草稿，停止出新稿并提醒人工审核。
-2. 读取 `src/content/syllabus.ts` 确定下一期未发布主题，新建 `src/lessons/day-XX.ts`（每期 5~6 页纯图文，单文件 `<= 20 KB`）并注册到 `src/lessons/index.ts`；若新增截图位图，先放入 `assets/images/` 并执行 `npm.cmd run optimize:images` 转为 `.webp`。
+## 每日出稿与单期推送 SOP
+1. 运行 `node scripts/status.mjs` 查看已上线期数与 `drafts/lessons/` 中下一期待发草稿 `Day XX`。
+2. 若 `drafts/lessons/day-XX.ts` 已备好，直接读取该文件与 `reviews/day-XX/` 截图展示给用户审核；若不存在则按 `DESIGN.md` 新建并运行 `npm.cmd run prove:all`。
 3. 严格遵守 `DESIGN.md`：标题必须简洁平实不做作（直接沿用 `syllabus.ts` 的干净短标题，不加营销号感叹或设问尾巴）、第 1 页为白底低密度封面（仅保留标题与本期小节，不用黑底）、正文直白讲事实不强行打比方、标题不写「点一点对比」等交互提示词、四档字号、零 Emoji、手机 `390x844` 单页不溢出。
-4. 运行 `npm.cmd run prove`（Windows）或 `npm run prove`（Linux），确认构建、静态扫描、TypeScript 与 Playwright 真机截图全部通过。
-5. 将 `reviews/day-XX/` 下生成的手机竖屏截图呈现给用户审核；**严禁在用户明确回复确认前执行 `git push` 或 `publish:approved`**。
+4. **每次只上线一期**：收到用户确认后，执行 `npm.cmd run publish:approved`（自动将 `drafts/lessons/` 中单期草稿移入 `src/lessons/`，经真机校验后单独提交推送到 GitHub `main`），严禁一次性推送全部未发草稿。
 6. 提交被钩子拒了，照报错拆文件再提交；写新函数、新规则前，先搜项目里有没有现成的。
 
 ## 强约束门禁表

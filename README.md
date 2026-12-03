@@ -15,8 +15,8 @@
 ## 常用命令（Windows PowerShell）
 
 ```powershell
-npm.cmd run status           # 查看课程进度与未发布草稿
-npm.cmd run optimize:images  # 将 assets/images 下位图转为 <=150KB WebP
-npm.cmd run prove            # 打包 + 规范检查 + 手机/桌面真机截图验收
-npm.cmd run publish:approved # 人工审核通过后提交并推送上线
+npm.cmd run status           # 查看已上线期数与本地预制草稿进度
+npm.cmd run prove:all        # 批量校验全部 30 期并生成 reviews/preview-all/index.html 本地总览
+npm.cmd run prove            # 校验当前已上线课程
+npm.cmd run publish:approved # 仅将下一期单篇草稿转正、校验并推送至 GitHub 上线
 ```

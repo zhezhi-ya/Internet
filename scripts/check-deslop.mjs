@@ -95,8 +95,11 @@ function main() {
     'onTouchMove',
   ];
 
-  const files = walkFiles(path.join(rootDir, 'src'), (name) => /\.(tsx?|css)$/.test(name));
-  const rasterRefRegex = /(?:['"`]|url\()[^'"`)]*\.(?:png|jpe?g|gif|bmp)(?:[?#][^'"`)]*)?(?:['"`]|\))/i;
+  const srcFiles = walkFiles(path.join(rootDir, 'src'), (name) => /\.(tsx?|css)$/.test(name));
+  const draftFiles = walkFiles(path.join(rootDir, 'drafts'), (name) => /\.(tsx?|css)$/.test(name));
+  const files = [...srcFiles, ...draftFiles];
+  const rasterRefRegex =
+    /(?:['"`]|url\()\s*(?:\.\.?\/|\/|assets\/|images\/|https?:\/\/)[^'"`)]*\.(?:png|jpe?g|gif|bmp)(?:[?#][^'"`)]*)?(?:['"`]|\))/i;
   for (const full of files) {
     const rel = path.relative(rootDir, full).replace(/\\/g, '/');
     const text = fs.readFileSync(full, 'utf8');
@@ -154,6 +157,30 @@ function main() {
 
   const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
   execSync(`${npxCmd} tsc --noEmit`, { cwd: rootDir, stdio: 'inherit' });
+
+  if (draftFiles.length > 0) {
+    const tmpTsconfig = path.join(rootDir, '.tmp-tsconfig.drafts.json');
+    fs.writeFileSync(
+      tmpTsconfig,
+      JSON.stringify(
+        {
+          extends: './tsconfig.json',
+          include: ['src', 'drafts'],
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+    try {
+      execSync(`${npxCmd} tsc -p .tmp-tsconfig.drafts.json --noEmit`, {
+        cwd: rootDir,
+        stdio: 'inherit',
+      });
+    } finally {
+      fs.rmSync(tmpTsconfig, { force: true });
+    }
+  }
 
   const outHtmlPath = path.join(rootDir, 'out', 'index.html');
   const outCssPath = path.join(rootDir, 'out', 'assets', 'styles.css');

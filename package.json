@@ -9,6 +9,7 @@
     "deslop": "node scripts/check-deslop.mjs",
     "check:size": "node scripts/check-file-size.mjs",
     "prove": "node scripts/prove-lesson.mjs",
+    "prove:all": "node scripts/prove-all.mjs",
     "status": "node scripts/status.mjs",
     "publish:approved": "node scripts/publish.mjs"
   },
